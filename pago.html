@@ -10,7 +10,12 @@
   ['Ds_SignatureVersion', 'Ds_MerchantParameters', 'Ds_Signature'].forEach(function (k) {
     if (!q.get(k)) return; var i = document.createElement('input'); i.type = 'hidden'; i.name = k; i.value = q.get(k); f.appendChild(i); n++;
   });
-  if (n === 3) f.submit(); else document.body.innerHTML = '<p>Enlace de pago incompleto.</p>';
+  if (n === 3) {
+    document.querySelector('p').textContent = 'Pulsa el botón para ir a la pasarela segura del banco (Redsys).';
+    var b = document.createElement('button'); b.type = 'submit'; b.textContent = 'Ir a pagar';
+    b.style.cssText = 'font-size:1.4em;padding:.8em 2em;border-radius:10px;border:0;background:#0b5;color:#fff';
+    f.appendChild(b);
+  } else document.body.innerHTML = '<p>Enlace de pago incompleto.</p>';
 </script>
 </body>
 </html>
