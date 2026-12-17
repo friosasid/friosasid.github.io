@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="es">
+<head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Abriendo pago…</title></head>
+<body style="font-family:system-ui;padding:2em">
+<p>Abriendo la pasarela de pago del banco…</p>
+<form id="f" method="post" action="https://sis.redsys.es/sis/realizarPago"></form>
+<script>
+  // Reenvía por POST a Redsys los parámetros firmados del comercio (no contiene datos de tarjeta).
+  var q = new URLSearchParams(location.search), f = document.getElementById('f'), n = 0;
+  ['Ds_SignatureVersion', 'Ds_MerchantParameters', 'Ds_Signature'].forEach(function (k) {
+    if (!q.get(k)) return; var i = document.createElement('input'); i.type = 'hidden'; i.name = k; i.value = q.get(k); f.appendChild(i); n++;
+  });
+  if (n === 3) f.submit(); else document.body.innerHTML = '<p>Enlace de pago incompleto.</p>';
+</script>
+</body>
+</html>
